@@ -1,22 +1,26 @@
 <!doctype html>
 <html lang="fr">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta http-equiv="X-UA-Compatible" content="ie=edge">
-        <meta name="description" content="Téléchargez vos applications macOS en un clin d'œil">
-        <title>Corundum Fast</title>
-        <!-- Appel des CSS et de la favicon -->
-        <link rel="stylesheet" href="assets/css/style.css">
-        <link rel="stylesheet" href="assets/css/alert.css">
-        <link rel="icon" href="assets/img/logo.png">
-        <!-- Appel de Bootstrap -->
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-        <!-- Appel de Bootstrap Icon -->
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" integrity="sha384-tViUnnbYAV00FLIhhi3v/dWt3Jxw4gZQcNoSCxCIFNJVCx7/D55/wXsrNIRANwdD" crossorigin="anonymous">
-    </head>
-    <body>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="description" content="Téléchargez vos applications macOS en un clin d'œil">
+    <title>Corundum Fast</title>
+    <!-- Appel des CSS et de la favicon -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/alert.css">
+    <link rel="icon" href="assets/img/logo.png">
+    <!-- Appel de Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <!-- Appel de Bootstrap Icon -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+        integrity="sha384-tViUnnbYAV00FLIhhi3v/dWt3Jxw4gZQcNoSCxCIFNJVCx7/D55/wXsrNIRANwdD" crossorigin="anonymous">
+</head>
+
+<body>
     <div class="alertsContainer"></div>
+    <!-- Navbar global -->
     <nav class="d-none my-4 container rounded navbar bg-body-tertiary px-3 mb-3 sticky-top">
         <a class="navbar-brand d-flex align-items-center" id="menu-button" href="index.html">
             <img src="assets/img/logo.png" alt="Icône" height="32" class="me-2">
@@ -24,7 +28,8 @@
         </a>
         <ul class="nav">
             <li class="nav-item">
-                <a class="nav-link fs-4 text-body" href="#" id="download-button"><i class="bi bi-arrow-down-circle-fill"></i></a>
+                <a class="nav-link fs-4 text-body" href="#" id="download-button"><i
+                        class="bi bi-arrow-down-circle-fill"></i></a>
             </li>
             <li class="nav-item">
                 <a class="nav-link fs-4 text-body" href="#" id="update-button"><i class="bi bi-arrow-up-circle"></i></a>
@@ -37,28 +42,35 @@
             </li>
         </ul>
         <form id="search" class="d-flex" role="search">
-            <input id="search-input" class="form-control me-2" type="search" placeholder="Recherche" aria-label="Search"/>
-            <button id="search-button" class="d-none btn btn-outline-success" type="submit"><i class="bi bi-search"></i></button>
+            <input id="search-input" class="form-control me-2" type="search" placeholder="Recherche"
+                aria-label="Search" />
+            <button id="search-button" class="d-none btn btn-outline-success" type="submit"><i
+                    class="bi bi-search"></i></button>
         </form>
     </nav>
+    <!-- Écran de bienvenue -->
     <div class="welcome-hero px-4 pt-5 my-5 text-center">
         <h1 class="display-4 fw-bold text-body-emphasis">Bienvenue</h1>
         <div class="col-lg-6 mx-auto">
-            <p class="lead mb-4"><span class="fw-semibold">Corundum Fast</span> vous permet de télécharger et vos applications depuis la base de données de <span class="fw-semibold">Corundum Quick</span>.</p>
+            <p class="lead mb-4"><span class="fw-semibold">Corundum Fast</span> vous permet de télécharger et vos
+                applications depuis la base de données de <span class="fw-semibold">Corundum Quick</span>.</p>
             <div class="d-grid gap-2 d-sm-flex justify-content-sm-center mb-5">
                 <button type="button" class="btn btn-primary btn-lg px-4 me-sm-3">Commencer</button>
             </div>
         </div>
         <div class="overflow-hidden" style="max-height: 30vh;">
             <div class="container px-5">
-                <img src="assets/img/capture/light.png" class="img-fluid rounded-3 mb-4" alt="Example image" width="700" height="500" loading="lazy">
+                <img src="assets/img/capture/light.png" class="img-fluid rounded-3 mb-4" alt="Example image" width="700"
+                    height="500" loading="lazy">
             </div>
         </div>
     </div>
+    <!-- Pages -->
     <main class="d-none container">
         <div class="alert alert-primary error" role="alert">
             Veuillez sélectionner une application
         </div>
+        <!-- Page paramètres -->
         <section id="settings" class="d-none">
             <div id="change-alert" class="alert alert-success mt-4 d-none" role="alert">
                 Vos paramètres ont été sauvegardés et appliqués avec succès !
@@ -68,7 +80,8 @@
                     <a href="#applications" class="list-group-item list-group-item-action">Applications</a>
                     <a href="#appearance" class="list-group-item list-group-item-action">Apparence</a>
                     <a href="#functions" class="list-group-item list-group-item-action">Fonctionnalités</a>
-                    <a href="https://corundum.gitbook.io/quick" target="_blank" class="list-group-item list-group-item-action">Documentation</a>
+                    <a href="https://corundum.gitbook.io/quick" target="_blank"
+                        class="list-group-item list-group-item-action">Documentation</a>
                     <a href="#about" class="list-group-item list-group-item-action">À propos</a>
                     <a href="#credits" class="list-group-item list-group-item-action">Crédits</a>
                 </div>
@@ -79,7 +92,8 @@
                         <div class="card mb-3">
                             <div class="card-body">
                                 <h5 class="card-title">Aucunes fonctionnalités</h5>
-                                <p class="card-text">Aucunes fonctionnalités liées à cette catégorie n'est disponible pour le moment.</p>
+                                <p class="card-text">Aucunes fonctionnalités liées à cette catégorie n'est disponible
+                                    pour le moment.</p>
                             </div>
                         </div>
                     </section>
@@ -88,7 +102,8 @@
                         <div class="card mb-3">
                             <div class="card-body">
                                 <h5 class="card-title">Aucunes fonctionnalités</h5>
-                                <p class="card-text">Aucunes fonctionnalités liées à cette catégorie n'est disponible pour le moment.</p>
+                                <p class="card-text">Aucunes fonctionnalités liées à cette catégorie n'est disponible
+                                    pour le moment.</p>
                             </div>
                         </div>
                     </section>
@@ -97,8 +112,10 @@
                         <div class="card mb-3">
                             <div class="card-body">
                                 <h5 class="card-title">Disposition des applications</h5>
-                                <p class="card-text">Ce paramètre vous permet de changer la disposition des applications sur la page d'accueil.</p>
-                                <select id="apps-disposition" class="form-select" aria-label="Disposition des applications">
+                                <p class="card-text">Ce paramètre vous permet de changer la disposition des applications
+                                    sur la page d'accueil.</p>
+                                <select id="apps-disposition" class="form-select"
+                                    aria-label="Disposition des applications">
                                     <option value="cards">Cartes (par défaut)</option>
                                     <option value="list">Liste</option>
                                 </select>
@@ -107,7 +124,8 @@
                         <div class="card mb-3">
                             <div class="card-body">
                                 <h5 class="card-title">Tri des applications</h5>
-                                <p class="card-text">Ce paramètre vous permet de changer l'ordre dans lequel les applications s'affichent.</p>
+                                <p class="card-text">Ce paramètre vous permet de changer l'ordre dans lequel les
+                                    applications s'affichent.</p>
                                 <select id="apps-sort" class="form-select" aria-label="Disposition des applications">
                                     <option value="a-z">A à Z</option>
                                     <option value="z-a">Z à A</option>
@@ -145,7 +163,8 @@
                         <div class="card mb-3">
                             <div class="card-body">
                                 <h5 class="card-title">Bouton "Installer"</h5>
-                                <p class="card-text">Ce paramètre vous permet d'afficher le bouton pour installer vos logiciels.</p>
+                                <p class="card-text">Ce paramètre vous permet d'afficher le bouton pour installer vos
+                                    logiciels.</p>
                                 <select id="install-button-select" class="form-select" aria-label="Thème">
                                     <option value="default">Non (par défaut)</option>
                                     <option value="bottom">En bas de la page</option>
@@ -181,7 +200,8 @@
                         <div class="card mb-3">
                             <div class="card-body">
                                 <h5 class="card-title">Distribution</h5>
-                                <p class="card-text">Ce projet est distribué sous <a href="../../Downloads/quick-main/LICENSE">licence MIT</a>.</p>
+                                <p class="card-text">Ce projet est distribué sous <a
+                                        href="../../Downloads/quick-main/LICENSE">licence MIT</a>.</p>
                             </div>
                         </div>
                     </section>
@@ -200,13 +220,16 @@
                         <div class="card mb-3">
                             <div class="card-body">
                                 <h5 class="card-title">Contributeurs</h5>
-                                <p class="card-text">Vous pouvez consulter la liste de tous les contributeurs <a href="https://github.com/CorundumProject/fast/graphs/contributors" target="_blank">ici</a>.</p>
+                                <p class="card-text">Vous pouvez consulter la liste de tous les contributeurs <a
+                                        href="https://github.com/CorundumProject/fast/graphs/contributors"
+                                        target="_blank">ici</a>.</p>
                             </div>
                         </div>
                     </section>
                 </div>
             </div>
         </section>
+        <!---->
         <section id="download">
             <div id="categories-container" class="d-none"></div>
             <div id="applications-container" class="row row-cols-1 row-cols-md-4 g-4">
@@ -218,6 +241,7 @@
                 </div>
             </div>
         </section>
+        <!---->
         <section id="install" class="d-none">
             <div id="errorAlert" style="display: none;" class="alert alert-danger"></div>
             <div id="successAlert" style="display: none;" class="alert alert-success"></div>
@@ -226,27 +250,31 @@
                 <div id="progressBar" class="progress-bar" role="progressbar" style="width: 0%"></div>
             </div>
         </section>
+        <!-- Page update-->
         <section id="update" class="d-none">
             <div id="updates-container" class="row row-cols-1 row-cols-md-4 g-4">
                 <div id="done" class="w-100 h-100 d-flex flex-column justify-content-center align-items-center">
                     <h2 class="fs-1"><i class="bi bi-check-lg"></i></h2>
                     <h3 class="fs-2">Vous êtes à jour</h3>
-                    <p class="text-muted"><span class="fw-semibold">Fast</span> n'a trouvé aucunes applications à mettre à jour.</p>
+                    <p class="text-muted"><span class="fw-semibold">Fast</span> n'a trouvé aucunes applications à mettre
+                        à jour.</p>
                 </div>
             </div>
         </section>
+        <!-- Page désinstallation -->
         <section id="uninstall" class="d-none">
             <div id="uninstall-container" class="row row-cols-1 row-cols-md-4 g-4">
                 <div id="warning" class="w-100 h-100 d-flex flex-column justify-content-center align-items-center">
                     <h2 class="fs-1"><i class="bi bi-exclamation-circle"></i></h2>
                     <h3 class="fs-2">Aucunes applications</h3>
-                    <p class="text-muted"><span class="fw-semibold">Fast</span> n'a trouvé aucunes applications à désinstaller.</p>
+                    <p class="text-muted"><span class="fw-semibold">Fast</span> n'a trouvé aucunes applications à
+                        désinstaller.</p>
                     <a href="#" id="install-page-button" class="btn btn-primary">Installer des applications</a>
                 </div>
             </div>
         </section>
+        <!-- Page information application -->
         <section id="application-detail" class="mt-4">
-
         </section>
     </main>
     <!-- Appel des fichiers JavaScript -->
@@ -259,4 +287,5 @@
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>
