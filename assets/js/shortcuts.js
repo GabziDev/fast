@@ -1,48 +1,55 @@
-// Fonction qui affiche la section des paramètres
+const searchInput = document.getElementById("search-input");
+const settingsSection = document.getElementById("settings");
+const appsContainer = document.getElementById("applications-container");
+const appDetail = document.getElementById("application-detail");
+const welcomeAlert = document.getElementById("welcome-alert");
+
+/**
+ * Fonction qui affiche la section des paramètres
+ * @param {boolean} state 
+ */
 function displaySettings(state) {
-    if (state === true) {
-        document.querySelector("#settings").classList.remove("d-none");
-        document.querySelector("#applications-container").classList.add("d-none");
-        document.querySelector("#application-detail").classList.add("d-none");
-        document.querySelector("#search-input").disabled = true;
-        document.querySelector("#welcome-alert").classList.add("d-none");
-    }
+    settingsSection.classList.toggle("d-none", !state);
+    appsContainer.classList.toggle("d-none", state);
+    appDetail.classList.toggle("d-none", state);
+    searchInput.disabled = state;
+    welcomeAlert.classList.toggle("d-none", state);
 }
 
-// Gestion des événements clavier
+// Mapping des touches vers les actions
+const keyActions = {
+    a: () => window.open("http://corundum.gitbook.io/quick", "_blank"),
+    g: () => window.open("https://github.com/CorundumProject", "_blank"),
+    d: () => window.open("https://discord.gg/2zX67vqh6b", "_blank"),
+    p: () => displaySettings(true)
+};
+
+/**
+ * Gestion des événements clavier
+ * @param {*} event 
+ */
 function handleKeyPress(event) {
-    if (event.key === "a" || event.key === "A") {
-        window.open("http://corundum.gitbook.io/quick" , '_blank');
-    }
-    if (event.key === "g" || event.key === "G") {
-        window.open("https://github.com/CorundumProject" , '_blank');
-    }
-    if (event.key === "d" || event.key === "D") {
-        window.open("https://discord.gg/2zX67vqh6b" , '_blank');
-    }
-    if (event.key === "p" || event.key === "P") {
-        displaySettings(true);
+    const key = event.key.toLowerCase();
+    if (keyActions[key]) {
+        keyActions[key]();
     }
 }
 
-// Activer/Désactiver les événements clavier
-function enableKeyListeners() {
-    document.addEventListener("keydown", handleKeyPress);
-}
-
-function disableKeyListeners() {
-    document.removeEventListener("keydown", handleKeyPress);
+/**
+ * Activer/Désactiver les événements clavier
+ * @param {boolean} enable 
+ */
+function toggleKeyListeners(enable = true) {
+    if (enable)
+        document.addEventListener("keydown", handleKeyPress);
+    else
+        document.removeEventListener("keydown", handleKeyPress);
 }
 
 // Écoute des événements de la barre de recherche
-searchInput.addEventListener("focus", () => {
-    disableKeyListeners();
-});
-
-searchInput.addEventListener("blur", () => {
-    enableKeyListeners();
-});
+searchInput.addEventListener("focus", () => toggleKeyListeners(false));
+searchInput.addEventListener("blur", () => toggleKeyListeners(true));
 
 
 // Activation initiale des écouteurs de touches
-enableKeyListeners();
+toggleKeyListeners();
