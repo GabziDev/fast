@@ -1,24 +1,36 @@
 // Vérifier la préférence de thème de l'utilisateur (clair ou sombre)
 const themeMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-const themeSettings = localStorage.getItem("theme");
 
-// Fonction pour appliquer le thème
-function applyTheme() {
-    if (themeSettings === "default") {
-        if (themeMediaQuery.matches) {
-            document.body.setAttribute('data-bs-theme', 'dark');
-        } else {
-            document.body.setAttribute('data-bs-theme', 'light');
-        }
-    } else if (themeSettings === "light") {
-        document.body.setAttribute('data-bs-theme', 'light');
-    } else if (themeSettings === "dark") {
-        document.body.setAttribute('data-bs-theme', 'dark');
+// Liste des themes
+const THEMES = {
+    LIGHT: "light",
+    DARK: "dark",
+    DEFAULT: "default"
+};
+
+/**
+ * Retourne le theme en fonction du localStorage et de la preference du systeme
+ * @returns {"light"|"dark"}
+ */
+function getCurrentTheme() {
+    const storedTheme = localStorage.getItem("theme") || THEMES.DEFAULT;
+    if (storedTheme === THEMES.LIGHT || storedTheme === THEMES.DARK) {
+        return storedTheme;
     }
+
+    // utiliser preference systeme si default
+    return themeMediaQuery.matches ? THEMES.DARK : THEMES.LIGHT;
 }
 
-// Appliquer immédiatement le thème en fonction de la préférence de l'utilisateur
+/**
+ * Fonction pour appliquer le thème
+ */
+export function applyTheme() {
+    document.body.setAttribute('data-bs-theme', getCurrentTheme());
+}
+
+// Appliquer immédiatement
 applyTheme();
 
-// Ajouter un écouteur d'événement pour détecter les changements de préférence de thème
+// Ajouter un écouteur d'événement pour détecter les changements de préférence de thème système
 themeMediaQuery.addEventListener('change', applyTheme);

@@ -1,3 +1,4 @@
+import { applyTheme } from "./theme.js";
 import { showAlert } from "./ui/alerts.js";
 
 const cardSizeSettings = document.querySelector("#card-size-settings");
@@ -50,5 +51,5 @@ handleSelectChange("#apps-disposition", "application-disposition", (value) => {
 });
 handleSelectChange("#apps-sort", "application-sort");
 handleSelectChange("#card-size-select", "cards-size");
-handleSelectChange("#theme-select", "theme");
+handleSelectChange("#theme-select", "theme", applyTheme);
 handleSelectChange("#install-button-select", "install-button");
