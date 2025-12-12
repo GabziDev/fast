@@ -1,3 +1,5 @@
+import { showAlert } from "./ui/alerts.js";
+
 // Sélection de l'élément où afficher les applications
 const applicationsContainer = document.querySelector("#applications-container");
 const selectedApplicationContainer = document.querySelector("#application-detail");
@@ -123,40 +125,6 @@ function hideLoading() {
     }
 }
 
-// Fonction pour gérer les erreurs
-function handleError(error) {
-    const errorAlert = document.getElementById('errorAlert');
-    if (!errorAlert) return;
-
-    let errorMessage = "Une erreur est survenue durant l'installation";
-
-    if (error.includes('password')) {
-        errorMessage = "Erreur d'authentification";
-    } else if (error.includes('network')) {
-        errorMessage = "Erreur de connexion";
-    }
-
-    errorAlert.textContent = errorMessage;
-    errorAlert.style.display = "block";
-    errorAlert.style.animation = "displayError 5s ease-in-out";
-    setTimeout(() => {
-        errorAlert.style.display = "none";
-    }, 5000);
-}
-
-// Fonction pour afficher le succès
-function showSuccess(message) {
-    const successAlert = document.getElementById('successAlert');
-    if (!successAlert) return;
-
-    successAlert.textContent = message || "Installation réussie !";
-    successAlert.style.display = "block";
-    successAlert.style.animation = "displaySuccess 5s ease-in-out";
-    setTimeout(() => {
-        successAlert.style.display = "none";
-    }, 5000);
-}
-
 // Vérification de l'installation de Homebrew
 async function checkBrewInstallation() {
     return new Promise((resolve, reject) => {
@@ -222,7 +190,7 @@ async function generateInstallCommand() {
 
             if (error) {
                 console.error('Erreur durant l\'installation :', error);
-                handleError(error.message);
+                showAlert(error.message, "danger");
                 return;
             }
 
@@ -231,13 +199,13 @@ async function generateInstallCommand() {
             }
 
             console.log('Installation réussie :', stdout);
-            showSuccess();
+            showAlert("Installation réussie !", "success");
             updateProgressBar(100);
         });
 
     } catch (error) {
         hideLoading();
-        handleError(error.message);
+        showAlert(error.message, "danger");
         console.error('Erreur :', error);
     }
 }
@@ -358,6 +326,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const applicationsContainer = document.querySelector("#applications-container");
     const searchInput = document.querySelector("#search-input");
     const searchButton = document.querySelector("#search-button");
+
+    showAlert("Heureux de vous revoir parmi nous !", "success")
 
     // Afficher les catégories dans un slider horizontal
     function displayCategoriesPill() {
